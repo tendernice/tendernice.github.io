@@ -1,9 +1,4 @@
-TENDER & NICE V1.10 — GitHub Pages 視覺修正版
-
-部署：先備份目前站點，再將本 ZIP 內全部檔案上傳至儲存庫根目錄，覆蓋同名檔案。保留原正式網域 canonical、相對路徑導覽及 sitemap。建議以無痕視窗或 Ctrl+F5 檢視。
-
-首頁前段保留；商品卡片與長條系列選單移除；首頁及美妍誌改用編輯式線稿導覽；關於我們重新編排。全站移除動態按鈕，動畫遵循系統減少動態設定，音樂與回到頂端保留。
-
-素材狀態：黃金商品圖、產品總覽橫幅為新生成獨立圖（1672×941）。另外四款使用新生成的攝影分鏡局部，不是舊文宣或去背商品；以原生尺寸為上限，尚待獨立高解析重製。AI 包裝文字、標誌、瓶身細節須經廠商核定。美白、精油、美體缺少可核對的商品包裝，使用線稿意象，不捏造商品。原站部分圖片中的內容仍未取得。
-
-驗收：本地 Chromium 以內嵌檔案方式檢查，不代表正式部署、外部字型或音訊已驗收。詳見 QA.txt。
+TENDER & NICE V1.20 — GitHub Pages design review
+Extract ZIP and upload all files to the root of the existing tendernice.github.io repository. Replace V1.10. No server-side environment required. Relative paths for internal navigation; canonical URLs point at https://tendernice.com.tw/.
+Homepage product selector updates the exhibition in place; product detail pages have persistent top selector and previous/next navigation. Full brand text is on about_us.html; homepage uses excerpts. The three concept packaging artworks are SVG illustrations. Background music retains the original audio file and user-controlled switch; audible autoplay depends on browser policy.
+Before official publication: verify products, source labels and claims; specifically hold exosome promotion until documented ingredient origin and applicable review are confirmed. Existing reference images are not certified as exact packaging. See QA.txt.

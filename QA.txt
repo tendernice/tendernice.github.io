@@ -1,5 +1,5 @@
-V1.10
-Browser renders: 30
-Viewport 1440/390
-Errors: []
-External font/audio/live deployment not tested.
+V1.20 — 2026-11-29
+Static validation: 25 HTML files, local href/src paths checked, JSON-LD and sitemap XML parsed, JS syntax checked.
+Browser: rendered desktop pages and some mobile pages from embedded package content. Complete interactive/live deployment QA not claimed. Remote and file navigation blocked by environment; full test timed out. External fonts and audio playback not verified. Prior V1.10 photography kept for five core products, new SVG concept packaging for three legacy series. These are concept illustrations, not approved product photographs. Full-size replacement photography remains pending.
+Compliance review: brand copy softened; unverified historic ad numbers and promo removed. Exosome draft kept noindex and removed from sitemap; noindex is not access control. Do not deploy exosome product advertising publicly until origin, actual ingredients, supporting documents and labeling are verified. Product names and all package images must be checked by client. This is a design review version, not legal clearance.
+Original HTML: index(1).html and about_us(1).html both contain same two articles; homepage uses excerpts, about uses full brand narrative and compliance-adjusted company text. news(1).html gives four titles; detailed pages reference JPG files not supplied; no article body invented. Older series reference images not supplied. No false ingredient/volume declarations for concept products.
