@@ -152,3 +152,156 @@ body[data-page="contact.html"] .contact-art>img{min-height:100%;object-fit:cover
   .detail-close,.concept-editorial{min-height:280px;background-position:center top!important}
   .ritual-interlude::after,.detail-close::after,.concept-editorial::after{inset:10px;border-radius:22px 22px 12px 12px}
 }
+
+
+/* ===== V1.34 exhibit-nav redesign ===== */
+:root{
+  --glass-gold-bg: linear-gradient(180deg, rgba(255,247,231,.42), rgba(239,214,166,.18));
+  --glass-gold-border: rgba(241,210,154,.82);
+  --glass-gold-shadow: 0 14px 30px rgba(33,20,12,.18), inset 0 1px 0 rgba(255,255,255,.34);
+}
+.exhibit-nav{
+  position:sticky;
+  top:calc(var(--nav) + 10px);
+  z-index:45;
+  width:min(560px, calc(100% - 28px));
+  margin:-8px auto 10px;
+  padding:8px 12px;
+  gap:12px;
+  justify-content:center;
+  align-items:center;
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.exhibit-nav::before,
+.exhibit-nav::after{display:none !important;content:none !important}
+.exhibit-nav > a,
+.exhibit-nav .exhibit-select summary{
+  position:relative;
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background:var(--glass-gold-bg) !important;
+  border:1px solid var(--glass-gold-border) !important;
+  box-shadow:var(--glass-gold-shadow);
+}
+.exhibit-nav > a{
+  width:64px;
+  min-width:64px;
+  height:48px !important;
+  min-height:48px !important;
+  padding:0 !important;
+  border-radius:999px !important;
+  font-size:0 !important;
+  color:transparent !important;
+  overflow:hidden;
+}
+.exhibit-nav > a span{display:none !important}
+.exhibit-nav > a::before{
+  content:'';
+  position:absolute;
+  inset:8px 10px;
+  background:url('../img/scarab-wing.svg') center/contain no-repeat;
+  opacity:.95;
+  transform-origin:center;
+  transition:transform .35s ease, filter .35s ease;
+  filter:drop-shadow(0 4px 6px rgba(107,66,17,.22));
+}
+.exhibit-nav > a::after{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-family: Georgia, serif;
+  font-size:15px;
+  color:#8e6325;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+.exhibit-nav > a.exhibit-back::after{content:'‹'; left:14px}
+.exhibit-nav > a.exhibit-next::after{content:'›'; right:14px}
+.exhibit-nav > a:hover::before{transform:translateY(-1px) scale(1.04); filter:drop-shadow(0 7px 10px rgba(107,66,17,.26))}
+.exhibit-nav > a:hover,
+.exhibit-nav .exhibit-select summary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 18px 34px rgba(33,20,12,.22), inset 0 1px 0 rgba(255,255,255,.38);
+}
+.exhibit-nav .exhibit-select{
+  flex:0 1 auto;
+  position:relative;
+  padding-top:0;
+}
+.exhibit-nav .exhibit-select::before{
+  content:'';
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:34px;
+  height:16px;
+  background:url('../img/scarab-wing.svg') center/contain no-repeat;
+  opacity:.5;
+  pointer-events:none;
+}
+.exhibit-nav .exhibit-select summary{
+  min-width:220px;
+  height:48px;
+  padding:7px 18px 6px !important;
+  border-radius:999px !important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:1px;
+  line-height:1.05;
+}
+.exhibit-nav .exhibit-select summary span:first-child{
+  font-size:.84rem;
+  letter-spacing:.08em;
+  color:#7f5820;
+  max-width:170px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.exhibit-nav .exhibit-select summary span:last-child{
+  font-size:.68rem;
+  color:#b88b43;
+  line-height:1;
+}
+.exhibit-nav .exhibit-options{
+  top:calc(100% + 10px) !important;
+  left:50%;
+  transform:translateX(-50%);
+  min-width:260px;
+  max-width:min(90vw, 300px);
+  max-height:360px;
+  overflow:auto;
+  background:linear-gradient(180deg, rgba(255,249,239,.82), rgba(238,221,189,.74)) !important;
+  backdrop-filter:blur(18px) saturate(125%);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  border:1px solid rgba(231,201,146,.88) !important;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(39,24,13,.18);
+  padding:10px;
+}
+.exhibit-nav .exhibit-options a{
+  color:#6d4a1a !important;
+  border-bottom:none !important;
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:.94rem;
+}
+.exhibit-nav .exhibit-options a:hover,
+.exhibit-nav .exhibit-options a[aria-current="page"]{
+  background:rgba(185,138,67,.14);
+  color:#5a3711 !important;
+}
+.exhibit-nav .exhibit-options::-webkit-scrollbar{width:8px}
+.exhibit-nav .exhibit-options::-webkit-scrollbar-thumb{background:rgba(155,109,45,.35);border-radius:999px}
+.exhibit-nav .exhibit-options::-webkit-scrollbar-track{background:rgba(255,255,255,.16)}
+@media (max-width: 780px){
+  .exhibit-nav{width:calc(100% - 18px);gap:8px;padding:6px 8px}
+  .exhibit-nav > a{width:52px;min-width:52px;height:42px !important;min-height:42px !important}
+  .exhibit-nav .exhibit-select summary{min-width:0;width:min(230px, calc(100vw - 150px));height:42px;padding:6px 14px !important}
+  .exhibit-nav .exhibit-select summary span:first-child{font-size:.78rem;max-width:140px}
+  .exhibit-nav .exhibit-options{min-width:220px;max-width:88vw}
+}
