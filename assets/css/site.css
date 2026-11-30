@@ -325,3 +325,15 @@ html:has(.seal-navigation){scroll-padding-top:calc(var(--nav) + 16px)}
 .seal-directory{width:min(790px,100%);margin:16px auto 0;padding:18px 25px 23px;border:1px solid #bd9761;border-radius:4px;background:#fff8e9d9;box-shadow:0 9px 22px #80572514;color:#543311;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.seal-directory[hidden]{display:none!important}.seal-directory>p{font-family:var(--serif);text-align:center;letter-spacing:.2em;font-size:14px;margin:0 0 12px}.seal-directory>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}.seal-directory a{display:block;padding:12px 6px;border-bottom:1px solid #bc97654d;font-size:14px;color:#5b3718;text-align:center;text-decoration:none;line-height:1.5}.seal-directory a:hover,.seal-directory a:focus-visible,.seal-directory a[aria-current=page]{color:#71430e;background:#d2a25b25}
 @media(max-width:650px){.seal-navigation{padding:10px 12px 12px}.seal-stone{height:93px;width:min(365px,100%)}.seal-emblem{width:min(240px,80%);height:53px}.seal-emblem a,.seal-emblem button{height:53px}.seal-directory{padding:12px 10px}.seal-directory>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.seal-caption{font-size:11px}.seal-directory a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.seal-emblem a,.seal-emblem button{animation:none!important;transition:none!important}}
+
+/* V1.36 | Floating champagne glass directory; the approved scarab remains unchanged. */
+.seal-navigation{z-index:45;height:auto;overflow:visible}
+.seal-directory{position:absolute;top:calc(100% - 5px);left:50%;transform:translateX(-50%);z-index:2;width:min(790px,calc(100% - 32px));margin:0;padding:18px 25px 22px;border:1px solid rgba(176,130,66,.65);border-radius:19px;background:#f6e7cfee;box-shadow:0 20px 50px #39241130,0 5px 15px #76542613,inset 0 1px 0 #fff9edcc;color:#56371a;max-height:var(--seal-directory-space,440px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ba925e transparent}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){.seal-directory{background:linear-gradient(145deg,rgba(255,249,235,.88),rgba(239,219,185,.76));backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%)}}
+.seal-directory.is-above{top:auto;bottom:calc(100% - 5px)}
+.seal-directory:not([hidden]){animation:seal-glass-in .18s ease-out both}
+.seal-directory a{color:#56371a;border-radius:8px;border-bottom-color:#aa7d3c36;transition:background .18s,color .18s}
+.seal-directory a:hover,.seal-directory a:focus-visible,.seal-directory a[aria-current=page]{background:#bc894226;color:#4c2d10}
+@keyframes seal-glass-in{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){.seal-directory{width:calc(100% - 24px);padding:12px 10px 15px;border-radius:15px}.seal-directory a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){.seal-directory:not([hidden]){animation:none}.seal-directory a{transition:none}}
