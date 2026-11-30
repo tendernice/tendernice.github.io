@@ -1,20 +1,22 @@
 (()=>{'use strict';const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];const storage={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};const path=document.body.dataset.page;all('[data-nav]').forEach(a=>{if(a.dataset.nav===path||(a.dataset.nav==='products.html'&&(path.startsWith('series_')||['exosome.html','ocean.html'].includes(path))))a.setAttribute('aria-current','page')});const nav=$('#nav'),menu=$('.menu-toggle'),drop=$('.drop-toggle'),products=$('.nav-products');function close(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','開啟選單');products.classList.remove('open');drop.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const b=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(b));menu.setAttribute('aria-label',b?'關閉選單':'開啟選單')});drop.addEventListener('click',()=>{const b=products.classList.toggle('open');drop.setAttribute('aria-expanded',String(b))});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();menu.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.top'))close()});const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;document.documentElement.classList.toggle('paused',paused);if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});all('.reveal').forEach(el=>obs.observe(el));document.documentElement.classList.add('js')}
 const a=$('#bgm'),sound=$('#sound');
-const preference='tn-audio-131',position='tn-lotus-131-time';
-let wanted=storage.get(preference)!=='off',pending=false,restored=false;
-a.volume=.85;
-function status(){const playing=!a.paused&&!a.ended;sound.classList.toggle('playing',playing);sound.setAttribute('aria-pressed',String(playing));sound.setAttribute('aria-label',playing?'關閉背景音樂':'開啟背景音樂');sound.title=playing?'關閉背景音樂':'開啟背景音樂'}
+const preference='tn-audio-132',position='tn-lotus-131-time';
+let wanted=storage.get(preference)!=='off',restored=false;
+a.volume=.85;a.muted=false;a.autoplay=wanted;
+function status(){const playing=!a.paused&&!a.ended;sound.classList.toggle('playing',playing);sound.setAttribute('aria-pressed',String(playing));sound.setAttribute('aria-label',playing?'關閉背景音樂':'開啟背景音樂');sound.title=playing?'關閉背景音樂':'開啟背景音樂';sound.dataset.audioState=playing?'playing':wanted?'waiting':'off'}
 function restore(){if(restored)return;restored=true;const n=Number(storage.get(position));if(Number.isFinite(n)&&n>0&&n<a.duration){try{a.currentTime=n}catch{}}}
 a.addEventListener('loadedmetadata',restore);if(a.readyState>=1)restore();
 function saveTime(){if(restored&&Number.isFinite(a.currentTime))storage.set(position,String(a.currentTime))}
 a.addEventListener('timeupdate',saveTime);window.addEventListener('pagehide',saveTime);
-['play','pause','ended','error'].forEach(event=>a.addEventListener(event,status));
-async function play(){if(!wanted||pending||!a.paused)return;pending=true;try{await a.play();if(!wanted)a.pause()}catch{}finally{pending=false;status()}}
-if(wanted)play();
-sound.addEventListener('click',()=>{if(!a.paused){wanted=false;storage.set(preference,'off');saveTime();a.pause();status()}else{wanted=true;storage.set(preference,'on');play()}});
+['play','playing','pause','ended','error'].forEach(event=>a.addEventListener(event,status));
+async function play(){if(!wanted||!a.paused)return;try{await a.play();if(!wanted)a.pause()}catch{}finally{status()}}
+function setWanted(value){wanted=value;a.autoplay=value;storage.set(preference,value?'on':'off');if(value){a.muted=false;play()}else{saveTime();a.pause()}status()}
+if(wanted)play();else a.pause();
+sound.addEventListener('click',()=>setWanted(a.paused||a.ended));
 function activate(e){if(wanted&&a.paused&&!e.target.closest?.('#sound'))play()}
-for(const event of ['click','touchend','keydown'])document.addEventListener(event,activate,{passive:true});
-window.addEventListener('pageshow',()=>{wanted=storage.get(preference)!=='off';if(wanted)play();else a.pause();status()});status();
+// Do not block a trusted gesture just because a previous play request is pending.
+for(const event of ['click','touchend','keydown'])document.addEventListener(event,activate,{capture:true,passive:true});
+window.addEventListener('pageshow',()=>{wanted=storage.get(preference)!=='off';a.autoplay=wanted;if(wanted)play();else a.pause();status()});status();
 let top=$('.backtop');function scroll(){top.classList.toggle('show',window.scrollY>420)}addEventListener('scroll',scroll,{passive:true});scroll();
 const canvas=$('#sand');let ctx=canvas?.getContext('2d'),particles=[],w=0,h=0,dpr=1,raf=0,last=0;function size(){if(!canvas||!ctx)return;w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:w<700?35:85},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.3,v:Math.random()*15+8,o:Math.random()*.55+.15}))}function frame(t){raf=0;if(paused||reduced.matches||document.hidden||!ctx)return;const dt=Math.min((t-last)/1000||.016,.045);last=t;ctx.clearRect(0,0,w,h);for(const p of particles){p.x+=p.v*dt;p.y-=p.v*.13*dt;if(p.x>w+10)p.x=-10;if(p.y<0)p.y=h;ctx.beginPath();ctx.fillStyle=`rgba(255,218,143,${p.o})`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}raf=requestAnimationFrame(frame)}function startSand(){if(canvas&&ctx&&!paused&&!reduced.matches&&!document.hidden&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}if(canvas&&ctx){size();addEventListener('resize',size,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else startSand()});startSand()}})();
 
