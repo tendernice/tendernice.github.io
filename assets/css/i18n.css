@@ -73,3 +73,8 @@ html:not([lang^="zh"]) .product-copy h1{font-size:clamp(1.8rem,3.4vw,3.6rem)}
  .lang-btn{gap:5px;padding:6px 9px}
 }
 @media(prefers-reduced-motion:reduce){.lang-panel,.lang-btn .lang-chev{transition:none}}
+
+/* V1.46 site credit (footer legal line, every content page) */
+.legal .site-credit{font-size:12px;letter-spacing:.5px;color:#cbb083;margin-top:6px}
+.legal .site-credit a{color:#e4c98c;text-decoration:none;border-bottom:1px solid #c9a45c55;padding-bottom:1px;transition:.25s}
+.legal .site-credit a:hover{color:#fff0c0;border-bottom-color:#e8c67e}
