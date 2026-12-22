@@ -24,3 +24,9 @@ TENDER & NICE V1.44 | 八國語言完整覆蓋包
 驗收：8 語系 × 26 頁，站內連結無缺檔；英／法／德／西／泰／韓頁面無中文殘留
 （語言選單中的「繁體中文／日本語」為母語名稱，屬正常）；JS 語法與 JSON-LD 檢查通過。
 正式發布前，建議各市場母語者再校對一次產品名與法規用語（如美白／Brightening 表述）。
+
+V1.45: OEM/ODM page in the 7 non-Chinese languages now uses English-label concept images (oem-cream-en.webp / oem-rose-en.webp / oem-serum-en.webp). Chinese pages unchanged.
+
+V1.46（取代 V1.45）：頁尾版權列下方新增製作署名
+「Powered by 驅動城市網路行銷」單一連結至 https://skyseo119.com，
+8 語系共 160 個正式內容頁每頁皆有；s01–s06 轉址頁即時跳轉、不放署名。
